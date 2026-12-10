@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T11:55:00.000Z" agent="Xport Documentation" version="24.7.17" type="device">
+  <diagram id="xport-workflow" name="Xport Workflow">
+    <mxGraphModel dx="1220" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Xport – X Bookmark Exporter Workflow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="36" y="18" width="560" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="100% local loopback execution · Direct user browser authentication · Bookmarks only (browsing history excluded)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=11;fontColor=#6B7280;" vertex="1" parent="1">
+          <mxGeometry x="36" y="46" width="680" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="local-zone" value="USER'S LOCAL COMPUTER (127.0.0.1 — NO EXTERNAL SERVERS)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;strokeColor=#D1D5DB;fillColor=#FFFFFF;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontStyle=1;fontSize=11;fontColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="36" y="84" width="1048" height="476" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1 -->
+        <mxCell id="n1" value="&lt;b&gt;1. Launch Local UI&lt;/b&gt;&lt;br&gt;run.py / launch_xport&lt;br&gt;http://127.0.0.1:8765" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="64" y="132" width="192" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;2. Direct Browser Sign-In&lt;/b&gt;&lt;br&gt;Visible Playwright Chromium&lt;br&gt;User logs into x.com/i/bookmarks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.5;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="312" y="132" width="224" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;3. Polite Scroll &amp; Capture&lt;/b&gt;&lt;br&gt;GraphQL Bookmarks listener&lt;br&gt;+ DOM fallback &amp; note_tweet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="594" y="132" width="226" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="&lt;b&gt;Guard Check?&lt;/b&gt;&lt;br&gt;CAPTCHA / 429&lt;br&gt;Session / Auth" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.5;fontSize=11;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="868" y="122" width="200" height="108" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2 -->
+        <mxCell id="n9" value="&lt;b&gt;Local Browser Profile&lt;/b&gt;&lt;br&gt;.xport_data/browser_profile&lt;br&gt;Gitignored · One-click clear" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F9FAFB;strokeColor=#6B7280;fontSize=11;fontColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="64" y="302" width="204" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="&lt;b&gt;5. Preview &amp; Status Check&lt;/b&gt;&lt;br&gt;Searchable table + Failed log&lt;br&gt;Complete vs PARTIAL badge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="312" y="298" width="224" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="&lt;b&gt;4. Deduplicate &amp; Checkpoint&lt;/b&gt;&lt;br&gt;Unique post_id · Original order&lt;br&gt;Log deleted/tombstoned entries&lt;br&gt;.xport_data/session_state.json" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#111827;strokeWidth=1.5;fontSize=11;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="594" y="292" width="226" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="&lt;b&gt;Pause Honestly&lt;/b&gt;&lt;br&gt;Never bypass challenges&lt;br&gt;Save state → User Resumes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.5;fontSize=11;fontColor=#991B1B;" vertex="1" parent="1">
+          <mxGeometry x="868" y="302" width="196" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Row 3 -->
+        <mxCell id="n8" value="&lt;b&gt;6. Export Local Files (./exports/)&lt;/b&gt;&lt;br&gt;CSV (UTF-8 BOM) · XLSX (19-digit Text IDs &amp; Summary) · JSON (Structured Metadata)&lt;br&gt;Incomplete or interrupted runs are explicitly labeled _PARTIAL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#15803D;strokeWidth=1.6;fontSize=12;fontColor=#166534;" vertex="1" parent="1">
+          <mxGeometry x="312" y="458" width="508" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4B5563;strokeWidth=1.5;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4B5563;strokeWidth=1.5;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4B5563;strokeWidth=1.5;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Triggered" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B91C1C;strokeWidth=1.5;fontColor=#991B1B;fontSize=10;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Resume" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#B45309;strokeWidth=1.5;fontColor=#92400E;fontSize=10;" edge="1" parent="1" source="n5" target="n3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="844" y="342" />
+              <mxPoint x="844" y="256" />
+              <mxPoint x="744" y="256" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="Batch OK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4B5563;strokeWidth=1.5;fontColor=#374151;fontSize=10;" edge="1" parent="1" source="n3" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4B5563;strokeWidth=1.5;" edge="1" parent="1" source="n6" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Export" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#15803D;strokeWidth=1.6;fontColor=#166534;fontSize=11;fontStyle=1;" edge="1" parent="1" source="n7" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Local profile" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#9CA3AF;strokeWidth=1.3;fontColor=#6B7280;fontSize=10;" edge="1" parent="1" source="n2" target="n9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="258" />
+              <mxPoint x="166" y="258" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,14 @@
+﻿bookmark_order,post_id,url,author,username,text,published_at,media_urls,media_count,is_long_post,source,collected_at
+1,1899000000000000101,https://x.com/sample_engineer/status/1899000000000000101,Sample Engineer 🚀,sample_engineer,"[SAMPLE DATA] Practical checklist for reliable browser automation:
+1. Intercept structured JSON responses where possible
+2. Always keep a DOM fallback
+3. Checkpoint progress atomically so interrupted runs can resume ✅",2026-03-18T14:30:00Z,https://pbs.twimg.com/media/SAMPLE_diagram_01.png,1,False,graphql,2026-03-20T09:00:00Z
+2,1899000000000000102,https://x.com/sample_writer/status/1899000000000000102,Minh Nguyễn ✨,sample_writer,"[SAMPLE DATA — LONG POST]
+
+This synthetic long-form Note Tweet demonstrates full untruncated text export, Unicode preservation (Tiếng Việt, 日本語, العربية, Français: café & naïve), emojis (🔥📊🎯), and quoted text like ""keep exports clean, local, and auditable"".
+
+In spreadsheets, 19-digit X post IDs are stored explicitly as text strings so Microsoft Excel never rounds the last 4 digits into scientific notation.
+
+Reference link: https://example.com/xport-sample-reference",2026-03-16T08:15:42Z,https://pbs.twimg.com/media/SAMPLE_cover_02.jpg | https://video.twimg.com/ext_tw_video/SAMPLE_clip_02.mp4,2,True,graphql,2026-03-20T09:00:02Z
+3,1899000000000000103,https://x.com/sample_research/status/1899000000000000103,佐藤 健,sample_research,"[SAMPLE DATA] 日本語のブックマークテスト — CSV (UTF-8 BOM), XLSX, JSON すべて文字化けなしで出力されます。",2026-03-14T21:05:10Z,,0,False,graphql,2026-03-20T09:00:04Z
+4,1899000000000000104,https://x.com/sample_design/status/1899000000000000104,Layla Al-Mansoor,sample_design,[SAMPLE DATA] اختبار النص العربي مع الحفاظ على ترتيب الإشارات المرجعية الأصلي 🌍,2026-03-11T11:40:00Z,https://pbs.twimg.com/media/SAMPLE_ui_04.png,1,False,dom,2026-03-20T09:00:06Z

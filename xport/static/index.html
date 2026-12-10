@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xport – X Bookmark Exporter</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">X</span>
+        <div>
+          <h1 id="app-title">Xport</h1>
+          <p class="subtitle">X Bookmark Exporter · Local &amp; Private</p>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <span class="pill pill-neutral" id="privacy-pill">100% Local · Loopback Only</span>
+        <span class="pill pill-muted" id="auth-badge">Not signed in</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- Critical / Partial / Challenge Alert Banner -->
+    <div id="alert-banner" class="alert-banner" role="alert" hidden>
+      <div class="alert-body">
+        <strong id="alert-title">Attention</strong>
+        <p id="alert-text"></p>
+      </div>
+    </div>
+
+    <!-- Step-by-step Workflow Controls -->
+    <section class="panel controls-panel" aria-labelledby="workflow-heading">
+      <div class="panel-header">
+        <h2 id="workflow-heading">Bookmark Export Workflow</h2>
+        <span class="status-pill" id="run-status-badge">Idle</span>
+      </div>
+
+      <div class="workflow-grid">
+        <!-- Step 1: Sign in -->
+        <div class="step-card">
+          <span class="step-eyebrow">Step 1 · Authentication</span>
+          <h3>Sign in to X</h3>
+          <p class="step-desc">Opens your own local browser window to X.com. Your password and cookies never leave your machine.</p>
+          <div class="button-row">
+            <button type="button" id="btn-sign-in" class="btn btn-primary">Sign in to X</button>
+            <button type="button" id="btn-check-auth" class="btn btn-ghost">Check session</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Collect -->
+        <div class="step-card">
+          <span class="step-eyebrow">Step 2 · Collect Bookmarks</span>
+          <h3>Collect &amp; Deduplicate</h3>
+          <p class="step-desc">Scrolls your bookmarks feed, captures full posts and media URLs, and saves progress automatically.</p>
+          <div class="button-row">
+            <button type="button" id="btn-start" class="btn btn-primary">Start collection</button>
+            <button type="button" id="btn-pause" class="btn btn-secondary" hidden>Pause</button>
+            <button type="button" id="btn-retry" class="btn btn-ghost" hidden>Retry</button>
+            <button type="button" id="btn-fresh" class="btn btn-ghost" hidden>Start fresh</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Export -->
+        <div class="step-card">
+          <span class="step-eyebrow">Step 3 · Download</span>
+          <h3>Export Bookmarks</h3>
+          <p class="step-desc">Choose your preferred spreadsheet or data format. Partial runs are clearly marked.</p>
+          <div class="export-controls">
+            <label for="export-format" class="visually-hidden">Export format</label>
+            <select id="export-format" class="select-input">
+              <option value="csv">CSV (.csv) — Excel &amp; Sheets</option>
+              <option value="xlsx">Excel (.xlsx) — Styled Workbook</option>
+              <option value="json">JSON (.json) — Full Structured Data</option>
+              <option value="all">All Formats (CSV + XLSX + JSON)</option>
+            </select>
+            <button type="button" id="btn-export" class="btn btn-primary" disabled>Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Indicator & Live Counters -->
+      <div class="progress-section">
+        <div class="progress-header">
+          <label for="collection-progress" id="progress-label">Collection progress</label>
+          <span id="completeness-tag" class="completeness-tag" hidden></span>
+        </div>
+        <progress id="collection-progress" max="100" value="0" aria-labelledby="progress-label"></progress>
+        <p id="status-message" class="status-message" role="status" aria-live="polite">
+          Sign in to X in the browser window to begin.
+        </p>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-label">Unique Bookmarks</span>
+            <strong class="metric-value" id="metric-unique">0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Failed / Unavailable</span>
+            <strong class="metric-value" id="metric-failed">0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Duplicates Skipped</span>
+            <strong class="metric-value" id="metric-duplicates">0</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Pages Loaded</span>
+            <strong class="metric-value" id="metric-pages">0</strong>
+          </div>
+        </div>
+
+        <!-- Export Status Output -->
+        <div id="export-status-box" class="export-status-box" hidden>
+          <div class="export-status-head">
+            <strong>Export Status:</strong>
+            <span id="export-status-text"></span>
+          </div>
+          <div id="export-links" class="export-links"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bookmark Preview & Failed Entries -->
+    <section class="panel preview-panel" aria-labelledby="preview-heading">
+      <div class="preview-toolbar">
+        <div class="preview-title-group">
+          <h2 id="preview-heading">Bookmark Preview</h2>
+          <div class="view-switcher" role="group" aria-label="Preview table view">
+            <button type="button" id="tab-bookmarks" class="tab-btn active" aria-pressed="true">
+              Bookmarks (<span id="tab-bookmarks-count">0</span>)
+            </button>
+            <button type="button" id="tab-failed" class="tab-btn" aria-pressed="false">
+              Failed / Unavailable (<span id="tab-failed-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="search-group" id="search-container">
+          <label for="preview-search" class="visually-hidden">Filter collected bookmarks</label>
+          <input
+            type="search"
+            id="preview-search"
+            class="search-input"
+            placeholder="Search author, @handle, text, or ID..."
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <!-- Bookmarks Table -->
+      <div id="bookmarks-view">
+        <div id="empty-preview" class="empty-state">
+          <p>No bookmarks collected yet.</p>
+          <p class="empty-hint">Click <strong>Sign in to X</strong>, log into your account, and then click <strong>Start collection</strong>.</p>
+        </div>
+
+        <div
+          id="bookmarks-table-region"
+          class="table-wrapper"
+          tabindex="0"
+          role="region"
+          aria-labelledby="bookmarks-table-caption"
+          hidden
+        >
+          <table class="data-table">
+            <caption id="bookmarks-table-caption" class="visually-hidden">
+              Preview of collected X bookmarks in original bookmark order
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Author</th>
+                <th scope="col">Post Text</th>
+                <th scope="col">Published</th>
+                <th scope="col">Media</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookmarks-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="pagination-bar" class="pagination-bar" hidden>
+          <span id="pagination-info" class="pagination-info"></span>
+          <div class="button-row">
+            <button type="button" id="btn-prev-page" class="btn btn-ghost">Previous</button>
+            <button type="button" id="btn-next-page" class="btn btn-ghost">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Failed / Unavailable Table -->
+      <div id="failed-view" hidden>
+        <div id="empty-failed" class="empty-state">
+          <p>No failed or unavailable bookmark entries recorded.</p>
+        </div>
+
+        <div
+          id="failed-table-region"
+          class="table-wrapper"
+          tabindex="0"
+          role="region"
+          aria-labelledby="failed-table-caption"
+          hidden
+        >
+          <table class="data-table">
+            <caption id="failed-table-caption" class="visually-hidden">
+              Deleted, unavailable, or failed bookmark entries recorded during collection
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Entry ID</th>
+                <th scope="col">Post ID</th>
+                <th scope="col">Reason</th>
+                <th scope="col">Detail</th>
+                <th scope="col">Recorded At</th>
+              </tr>
+            </thead>
+            <tbody id="failed-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Scope:</strong> Collects <strong>X Bookmarks only</strong> (<code>x.com/i/bookmarks</code>). Browsing history and local media-file downloads are not included unless explicitly enabled after client confirmation.</p>
+        <p class="footer-sub">All browser sessions, checkpoints, and exports stay strictly on your local computer (<code id="exports-dir-label">./exports</code>).</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="btn-clear-profile" class="btn btn-link-danger">Clear local X session &amp; data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native accessible dialog for full post preview (multiline / long posts / media URLs) -->
+  <dialog id="bookmark-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h2 id="dialog-title">Bookmark Detail</h2>
+        <p id="dialog-subtitle" class="dialog-subtitle"></p>
+      </div>
+      <button type="button" id="dialog-close" class="btn btn-ghost" aria-label="Close bookmark detail">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div id="dialog-text" class="dialog-text"></div>
+      <dl class="dialog-meta" id="dialog-meta"></dl>
+      <div id="dialog-media" class="dialog-media"></div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

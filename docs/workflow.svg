@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 596" width="1120" height="596" role="img" aria-labelledby="xport-workflow-title xport-workflow-desc">
+  <title id="xport-workflow-title">Xport – X Bookmark Exporter Local Workflow</title>
+  <desc id="xport-workflow-desc">End-to-end local workflow from launching the local UI and signing into X directly, to GraphQL and DOM collection, guard checks, atomic deduplicated checkpointing, preview, and CSV/XLSX/JSON export.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <style>
+    .title { font: 700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111827; }
+    .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #6b7280; }
+    .zone-label { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #4b5563; }
+    .box-title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #111827; }
+    .box-sub { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #4b5563; }
+    .mono { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #4b5563; }
+    .edge-label { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #374151; }
+  </style>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1120" height="596" fill="#f7f7f5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">Xport – X Bookmark Exporter Workflow</text>
+  <text x="36" y="60" class="subtitle">100% local loopback execution · Direct user browser authentication · Bookmarks only (browsing history excluded)</text>
+
+  <!-- Local machine boundary -->
+  <rect x="36" y="84" width="1048" height="476" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="54" y="108" class="zone-label">USER'S LOCAL COMPUTER (127.0.0.1 — NO EXTERNAL SERVERS)</text>
+
+  <!-- Connectors (zero crossings, orthogonal rounded elbows) -->
+  <!-- 1 -> 2 -->
+  <line x1="256" y1="176" x2="306" y2="176" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- 2 -> 3 -->
+  <line x1="536" y1="176" x2="588" y2="176" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- 3 -> Guard Check -->
+  <line x1="820" y1="176" x2="862" y2="176" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- Guard Check -> Pause Honestly -->
+  <line x1="968" y1="232" x2="968" y2="296" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <rect x="976" y="252" width="66" height="18" rx="3" fill="#ffffff"/>
+  <text x="980" y="265" class="edge-label" fill="#991b1b">Triggered</text>
+  <!-- Pause Honestly -> 3 (Resume) -->
+  <path d="M 868 340 L 852 340 Q 844 340 844 332 L 844 264 Q 844 256 836 256 L 752 256 Q 744 256 744 248 L 744 224" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <rect x="764" y="246" width="52" height="18" rx="3" fill="#ffffff"/>
+  <text x="770" y="259" class="edge-label" fill="#92400e">Resume</text>
+  <!-- 3 -> 4 (Batch OK) -->
+  <line x1="680" y1="220" x2="680" y2="292" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="614" y="248" width="60" height="18" rx="3" fill="#ffffff"/>
+  <text x="618" y="261" class="edge-label">Batch OK</text>
+  <!-- 4 -> 5 -->
+  <line x1="592" y1="342" x2="540" y2="342" stroke="#4b5563" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <!-- 5 -> 6 (Export) -->
+  <line x1="422" y1="384" x2="422" y2="452" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="432" y="408" width="48" height="18" rx="3" fill="#ffffff"/>
+  <text x="436" y="421" class="edge-label" fill="#166534">Export</text>
+  <!-- 2 -> Local Persistent Profile (left branch, zero crossings) -->
+  <path d="M 380 220 L 380 250 Q 380 258 372 258 L 168 258 Q 160 258 160 266 L 160 296" fill="none" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <rect x="228" y="248" width="84" height="18" rx="3" fill="#ffffff"/>
+  <text x="234" y="261" class="edge-label" fill="#6b7280">Local profile</text>
+
+  <!-- Row 1 Nodes -->
+  <rect x="64" y="132" width="192" height="88" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <text x="80" y="158" class="box-title">1. Launch Local UI</text>
+  <text x="80" y="178" class="mono">run.py / launch_xport</text>
+  <text x="80" y="198" class="mono">http://127.0.0.1:8765</text>
+
+  <rect x="312" y="132" width="224" height="88" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="328" y="158" class="box-title">2. Direct Browser Sign-In</text>
+  <text x="328" y="178" class="box-sub">Visible Playwright Chromium</text>
+  <text x="328" y="198" class="box-sub">User logs into x.com/i/bookmarks</text>
+
+  <rect x="594" y="132" width="226" height="88" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <text x="610" y="158" class="box-title">3. Polite Scroll &amp; Capture</text>
+  <text x="610" y="178" class="box-sub">GraphQL Bookmarks listener</text>
+  <text x="610" y="198" class="box-sub">+ DOM fallback &amp; note_tweet</text>
+
+  <polygon points="968,122 1068,176 968,230 868,176" fill="#fffbeb" stroke="#b45309" stroke-width="1.6"/>
+  <text x="968" y="168" text-anchor="middle" class="box-title" fill="#92400e">Guard Check?</text>
+  <text x="968" y="185" text-anchor="middle" class="box-sub" fill="#92400e">CAPTCHA / 429</text>
+  <text x="968" y="201" text-anchor="middle" class="box-sub" fill="#92400e">Session / Auth</text>
+
+  <!-- Row 2 Nodes -->
+  <rect x="64" y="302" width="204" height="80" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="80" y="325" class="box-title">Local Browser Profile</text>
+  <text x="80" y="344" class="mono">.xport_data/browser_profile</text>
+  <text x="80" y="364" class="box-sub">Gitignored · One-click clear</text>
+
+  <rect x="312" y="298" width="224" height="86" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <text x="328" y="322" class="box-title">5. Preview &amp; Status Check</text>
+  <text x="328" y="342" class="box-sub">Searchable table + Failed log</text>
+  <text x="328" y="362" class="box-sub">Complete vs PARTIAL badge</text>
+
+  <rect x="594" y="298" width="226" height="88" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <text x="610" y="320" class="box-title">4. Deduplicate &amp; Checkpoint</text>
+  <text x="610" y="339" class="box-sub">Unique post_id · Original order</text>
+  <text x="610" y="357" class="box-sub">Log deleted/tombstoned entries</text>
+  <text x="610" y="375" class="mono">.xport_data/session_state.json</text>
+
+  <rect x="868" y="302" width="196" height="80" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="884" y="325" class="box-title" fill="#991b1b">Pause Honestly</text>
+  <text x="884" y="344" class="box-sub" fill="#991b1b">Never bypass challenges</text>
+  <text x="884" y="363" class="box-sub" fill="#991b1b">Save state → User Resumes</text>
+
+  <!-- Row 3 Output Node -->
+  <rect x="312" y="458" width="508" height="80" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.7"/>
+  <text x="332" y="483" class="box-title" fill="#166534">6. Export Local Files (./exports/)</text>
+  <text x="332" y="503" class="box-sub" fill="#166534">CSV (UTF-8 BOM) · XLSX (19-digit Text IDs &amp; Summary) · JSON (Structured Metadata)</text>
+  <text x="332" y="522" class="box-sub" fill="#166534">Incomplete runs are explicitly labeled _PARTIAL (never silently marked complete)</text>
+</svg>
